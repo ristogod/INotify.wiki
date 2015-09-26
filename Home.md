@@ -8,6 +8,6 @@ The specific reasons for this assembly being written are as follows:
 * Gives the ability to avoid circular notifications
 * Caches dependent property values to improve performance
 
-[History](/History)
+[History](ristogod/INotify/wiki/History)
 
 ## More to come!
