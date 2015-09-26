@@ -1,4 +1,6 @@
-Let me try to explain the history of this library. I was in a job that required me to rewrite a very complicated distributed application that focused heavily on emulating real world electrical and mechanical engineering processes. The original application was written in Windows Forms, albeit written some what poorly in that it wasn't going to support a new set of requirements being asked. This is when we chose to rewrite and do so in Wpf.
+Let me try to explain the history of this library. Keep in mind this will be a long read and I only recommend it if you really question why INotify is written the way it is and want to understand some of the design choices.
+
+I was in a job that required me to rewrite a very complicated distributed application that focused heavily on emulating real world electrical and mechanical engineering processes. The original application was written in Windows Forms, albeit written some what poorly in that it wasn't going to support a new set of requirements being asked. This is when we chose to rewrite and do so in Wpf.
 
 My background prior was solely in ASP.NET and didn't have any appreciable experience in desktop application development. As such when I started developing in Wpf I made many of the classic mistakes such as using patterns not well suited for Wpf. Eventually I discovered the MVVM pattern and went in that direction, forcing me to use Binding and the INotifyPropertyChanged interface and ObservableCollection in my ViewModel classes.
 
