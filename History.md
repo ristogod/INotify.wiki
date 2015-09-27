@@ -93,3 +93,59 @@ As much as I tried to work around the issues, I couldn't sacrifice the natural a
 
 * I needed to be able to wipe out dependencies already expressed from inherited classes
 * I needed to be able to bind conditional expressions to dependencies in classes instances
+
+This is when I wrote the first version of INotify that was much more usable. There was still boiler plate code going on, but all of the properties were finally triggering their dependencies.
+
+## Performance
+
+In the application I was writing, great number of ViewModel objects could exist throughout the Project hierarchy; so many in fact that when binding to multiple levels of DataGrids on my View the application became unusable. Two key factors were the cause of this.
+
+* Computed Properties referenced repeatedly were re-computing over and over to their values
+* ObservableCollection notified collection changes too often and inefficiently.
+
+### Computed Properties
+
+The issue of computed properties is one that I didn't notice at first. When the engineers using the application began to configure very large projects, the issue reared its ugly head. Lets look at a simple example of the issue where it exits within just one class.
+
+	class BaseClass
+	{
+		// properties
+		public int A { get; set; }
+		public int B { get; set; }
+		public int C { get; set; }
+		public int D { get; set; }
+		public int E { get; set; }
+		public int F { get; set; }
+		public int G { get; set; }
+		public int H { get; set; }
+		
+		//computed properties
+		public int AB => A + B;
+		public int CD => C + D;
+		public int EF => E + F;
+		public int GH => G + H;
+		
+		// AB computed properties 
+		public int ABCD => AB + CD;
+		public int ABEF => AB + EF;
+		public int ABGH => AB + GH;
+		
+		// CD computed properties
+		public int CDEF => CD + EF;
+		public int CDGH => CD + GH;
+		
+		// EF computed properties
+		public int EFGH => EF + GH;
+	}
+
+Here we see that if you were to bind all these properties to a ViewModel that some of the computed properties are going to be called multiple times. In fact, to read the bottom six properties, each of the 4 middle computed properties (AB, CD, EF, GH) would have to be called up to 3 times each. If properties A through H don't change value, then we know these first set of computed properties won't change their value and should not spend the time recalculating their values. If you can imagine this issue expanded across a much more complicated ViewModel structure laid out in a multi-level hierarchical architecture, the issue starts to degrade performance quite visibly.
+
+### Caching
+
+The fix for this is actually quite simple. Given the above class, assume A = 10 and B = 20. When we call for property AB, math is solved and we get AB = 10 + 20, so AB is 30. We then store the value of 30 into a cache related to AB. The next time AB is called, we don't bother to recompute and instead return from the cache the value of 30. If we do this a thousand more times we'll avoid doing the math repeatedly saving a great deal of time.
+
+What if A or B changes? Then the value in the cache is not accurate. Fortunately for us we are already listening to every property and understand every dependency. Because we know AB to be dependent on both A and B, if either A or B changes we simply clear the cache for any of their dependencies. Then when we call for AB again, no cached value will be found and the property will be recalculated again storing its value into the cache again.
+
+### ObservableCollection
+
+The next performance issue was in using ObservableCollection.
