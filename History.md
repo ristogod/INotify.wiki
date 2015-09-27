@@ -80,3 +80,10 @@ Another scenario that could occur existed without the need for inheritance and l
 	}
 
 Here we see D depends on A and B when Switch is True. E depends on C and D when Switch is True. So long as Switch remains True all the dependencies will work. So my application would run fine for a long time. However when Switch became False, new dependencies were mapped reversing some of the dependencies, notably E becoming dependent on D whereas before the reverse had been true. Suddenly the application would hang in a circular event calling pattern and I was once again scratching my head while debugging.
+
+This also exposed another concern. Most of the libraries that map property dependencies do so in a static way with the idea being a Type defines dependencies and therefore we can store dependencies relationships only once in some static location. However, I was running into run-time scenarios where instance-based dependencies were being expressed.
+
+As much as I tried to work around the issues, I couldn't sacrifice the natural algorithms defined by the requirements in sake of making hacks around the property dependencies. I was going to have to give up the convenience of automatic property dependency discovery and go with manual expressions.
+
+* I needed to be able to wipe out dependencies already expressed from inherited classes
+* I needed to be able to bind conditional expressions to dependencies in classes instances
