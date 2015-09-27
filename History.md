@@ -94,7 +94,7 @@ As much as I tried to work around the issues, I couldn't sacrifice the natural a
 * I needed to be able to wipe out dependencies already expressed from inherited classes
 * I needed to be able to bind conditional expressions to dependencies in classes instances
 
-This is when I wrote the first version of INotify that was much more usable. There was still boiler plate code going on, but all of the properties were finally triggering their dependencies.
+This is when the abstract class Notifier was born. Inheriting from this class gave you all the tools to map property dependencies in a manual manner, including the ability to control the dependencies in such a way that circular references could be avoided or managed. There was still boiler plate code going on, but all of the properties were finally triggering their dependencies.
 
 ## Performance
 
@@ -146,6 +146,12 @@ The fix for this is actually quite simple. Given the above class, assume A = 10 
 
 What if A or B changes? Then the value in the cache is not accurate. Fortunately for us we are already listening to every property and understand every dependency. Because we know AB to be dependent on both A and B, if either A or B changes we simply clear the cache for any of their dependencies. Then when we call for AB again, no cached value will be found and the property will be recalculated again storing its value into the cache again.
 
-### ObservableCollection
+### ObservableCollection\<T>
 
-The next performance issue was in using ObservableCollection.
+The next performance issue was in using ObservableCollection\<T>. ObservableCollection\<T> is simply setup to be too talkative. If I add an object to ObservableCollection\<T>, it announces a CollectionChange for that adding of the object. If I add 1000 objects, it announces 1000 times the adding of each object. This is quite inefficient. A better way would be to add all 1000 objects and announce only once that the collection has changed. But unlike other collections such as List\<T>, ObservableCollection\<T> doesn't have a method such as AddRange.
+
+Also, to make INotify work the most efficiently taking advantage of the architecture and caching features, I knew I needed a replacement for ObservableCollection\<T>, something that did everything ObservableCollection\<T> already did, but also did everything List\<T> could do and for a bonus have it all inherit from Notifier.
+
+### NotifyingCollection\<T>
+
+Enter NotifyingCollection\<T>; borrowed heavily from a decompilation of ObservableCollection\<T> it wraps a List\<T> and re-implements every single method and property of List\<T>. It also inherits from Notifier and therefore carries every feature found on that object.
