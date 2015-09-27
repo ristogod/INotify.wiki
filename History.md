@@ -79,4 +79,4 @@ Another scenario that could occur existed without the need for inheritance and l
 		}
 	}
 
-Here we see D depends on A and B when Switch is True. E depends on C and D when Switch is True. So long as Switch remains True all the dependencies will work. So my application would run fine for a long time. However when Switch became False, new dependencies were mapped reversing some of the dependencies, notably E becoming dependent on D whereas before the reverse had been true. Suddenly the application would hang in a circular event calling pattern and I was once again lost debugging.
+Here we see D depends on A and B when Switch is True. E depends on C and D when Switch is True. So long as Switch remains True all the dependencies will work. So my application would run fine for a long time. However when Switch became False, new dependencies were mapped reversing some of the dependencies, notably E becoming dependent on D whereas before the reverse had been true. Suddenly the application would hang in a circular event calling pattern and I was once again scratching my head while debugging.
