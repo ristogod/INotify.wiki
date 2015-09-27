@@ -11,3 +11,38 @@ My first ViewModels I began implementing INotifyPropertyChanged within them dire
 Turn the issue on its head and a new idea arose where every object referenced which implemented either INotifyPropertyChanged or INotifyCollectionChanged would be listened to, in other words provide a delegate for handling the PropertyChanged and CollectionChanged events. Then you could listen for certain properties to announce they've changed and respond accordingly by announcing those properties which were dependencies they have also changed. The first INotify base classes were written (although they were probably called something else).
 
 Because of the complex hierarchical nature of the application I was writing, my library however in its amateurish form wasn't up to the task and sought existing solutions to solve the problem. At the time there were very few established libraries that accomplished what I was looking for. I do remember two however. One of them was [Michael Perry's UpdateControls](http://updatecontrols.net). The other one was written by Emiel Jongerius and can only be found today on an [internet archive](http://web.archive.org/web/20100713025654/http://www.pochet.net/blog/category/inotifypropertychanged/).
+
+The libraries were great in that they didn't require a lot of effort in trying to express dependencies yourself. Instead at runtime they would discover and record a map of all the dependencies. Because of some minor technical reasons I decided to implement my application using Emiel's approach where my ViewModels would inherit from his BindableObjectBase3. This worked great for a good deal of time.
+
+After awhile as my application progressed and I began implementing more and more complicated ViewModels, I ran into two scenarios that broke automatic property dependency discovery causing an infinite loop of events firing.
+
+One of them looked something like the following code. You can see that in the base class only ValueC property has dependencies on ValueA and ValueB. In the inherited class however, the properties are redefined to state that ValueC has no dependencies and instead ValueB is dependent on ValueA and ValueC. I wouldn't normally recommend writing code in this manner, but the engineering logic being defined drove the code to be implemented in this manner. This created havoc. When Debugging, looping events is not exactly immediately apparent.
+
+	class BaseClass
+	{
+		public virtual int ValueA { get; set; }
+		public virtual int ValueB { get; set; }
+		
+		public virtual int ValueC 
+		{ 
+			get
+			{
+				return ValueA + ValueB;
+			} 
+			set {}
+		}
+	}
+
+	class NextClass : BaseClass
+	{
+		public override int ValueB
+		{ 
+			get
+			{
+				return ValueA + ValueC;
+			} 
+			set {}
+		}
+		
+		public override int ValueC { get; set; }
+	}
