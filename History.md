@@ -158,4 +158,6 @@ Also, to make INotify work the most efficiently taking advantage of the architec
 
 Enter NotifyingCollection\<T>; borrowed heavily from a decompilation of ObservableCollection\<T> it wraps a List\<T> and re-implements every single method and property of List\<T>. It also inherits from Notifier and therefore carries every feature found on that object. Now it is possible to add a large number of object to the collection and trigger only one NotifityCollectionChanged event. Granted it may still take some time for the View to Bind a large collection of objects, but all of the back and forth between the ViewModel and View should be eliminated. If you are lucky enough to be Binding to a control that supports virtualization of collection data, adding large number of objects should be quick and only effect the View to a limited extent.
 
+### NotifyingList\<T>
+
 NotifyingCollection\<T> like Notifier is an abstract class. To use it you would have to inherit from it. This is fine for building collections that can be customized. However most people will most likely just want to use it like ObservableCollection\<T>. INotify exposes a concrete sealed class called NotifyingList\<T> that can be used without needing to inherit from it (which would be impossible anyway as it's sealed).
