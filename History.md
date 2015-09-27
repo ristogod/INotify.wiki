@@ -94,6 +94,8 @@ As much as I tried to work around the issues, I couldn't sacrifice the natural a
 * I needed to be able to wipe out dependencies already expressed from inherited classes
 * I needed to be able to bind conditional expressions to dependencies in classes instances
 
+### Notifier
+
 This is when the abstract class Notifier was born. Inheriting from this class gave you all the tools to map property dependencies in a manual manner, including the ability to control the dependencies in such a way that circular references could be avoided or managed. There was still boiler plate code going on, but all of the properties were finally triggering their dependencies.
 
 ## Performance
