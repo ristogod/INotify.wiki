@@ -11,5 +11,6 @@ INotify is an assembly of two main abstract base classes intended to easily impl
 
 ## Contents
 * [History](History)
+* [How To](How To)
 
 ## More to come!
