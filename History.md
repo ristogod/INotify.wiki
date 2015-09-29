@@ -161,3 +161,43 @@ Enter NotifyingCollection\<T>; borrowed heavily from a decompilation of Observab
 ### NotifyingList\<T>
 
 NotifyingCollection\<T> like Notifier is an abstract class. To use it you would have to inherit from it. This is fine for building collections that can be customized. However most people will most likely just want to use it like ObservableCollection\<T>. INotify exposes a concrete sealed class called NotifyingList\<T> that can be used without needing to inherit from it (which would be impossible anyway as it's sealed).
+
+## Delayed Grouped Notifying
+
+The last major issue I had was a very mysterious and confusing one and happened long enough ago that I can't exactly remember the particular scenario that forced the issue. So I'm going to generalize vaguely what happened. Sometimes a property double depended on another property through a chain or property dependencies. It did cause any circular issues, but it did kind create a sort of race type issue where the UI wouldn't always respond correctly. Anyway, despite specifics it did expose again to us another issue and possible optimization.
+
+If there ever was a chance that in changing one property value, it would affect another property value two or more times, it would be best not to do any notifying until that property value had a chance to finalize its value. However as it was, the Views and their Binding as well as the INotify classes were both listening to the same events, PropertyChanged and CollectionChanged. So the View would respond to changes at the same time Notifier would react and fire off the next set of notifications based on dependencies. 
+
+To overcome this the IReactTo interfaces were devised. IReactTo worked the same as INotifyPropertyChanged and ICollectionChanged. When something would change, those events would fire off, and all the dependency events would propagate through ViewModels. However, since no View using Binding cared or even knew about IReactTo, they did not respond while all the property values changed. IReactTo however did keep track of which properties were changing and saved that information in a grouping or a batch. For any property that happens to announce changes more than once, logic determines that it doesn't need to be tracked twice (or more) allowing only one distinct acknowledgement of any one property (or collection). Then at the end of the grouping process, all of the normal PropertyChanged and CollectionChanged events fire all at once, effectively delaying the notification process.
+
+## Silverlight
+
+At one point I had a coworker start working on a Silverlight project and wanted the same functionality for encapsolating the INotifyPropertyChanged and ICollectionChanged pattern into his Silverlight ViewModels. Without having to change much code at all, INotify.Silverlight was implemented and worked exactly the same as INotify.Wpf.
+
+## Thread Safe
+
+The first time INotify was spun off onto another thread, it died miserably. It wasn't thread-=safe, not in the least. Working in multiple threads and asynchronous type programming was a new concept for me at the time and didn't have a lot of direct experience with. The major factor in what caused issue was the use of Dictionary\<T1, T2> and a few other like object types.
+
+I was dreading having to figure out on my own how to tackle making my objects completely thread-safe. Certainly I could start using lock in overzealous ways to insure it would be OK. Enough reading on the subject indicated to me that I would probably be compromising performance and should look to optimize my approach in making Notifier thread-safe.
+
+Fortunately for me Microsoft released .NET 4.0 with the Task Parallel Library, which included thread-safe objects such as ConcurrentDictionary and ConcurrentQueue. If felt like cheating. I replaced any non-thread-safe Type with it's corresponding Concurrent-esque thread-safe Type. It worked. INotify didn't die when running across many multiple concurrent threads.
+
+## Silverlight Again
+
+.NET 4.0 might have enjoyed the Task Parallel Library, but no such thing was made available for Silverlight. I was forced to either abandon Silverlight, or figure out some alternative.
+
+I found my solution in [ConcurrentHashtable](http://ch.codeplex.com). It had the classes I needed. Unfortunately the API to use it was much different than Microsoft's implementation and for the first time the code for the Silverlight version of INotify had to be maintained separately as it was now written slightly different and depended on different references.
+
+## Minor Maintenance
+
+Since then I have done nothing too major in regards to architectural changes. Most of the changes have been minor tweaks amounting mostly to refactoring names and reducing verbosity. I recently (Sept, 2015) decided to release INotify publicly, hosting the source [here](http://github.com/ristogod/inotify) on github.com as well as on [nuget](https://www.nuget.org/packages/INotify.Wpf).
+
+With Silverlight's unclear future, I've decided not to release or maintain any Silverlight versions of INotify going forward. Because I haven't refactored it to match the Wpf version in a long time I don't feel it would be appropriate to share it as none of the documentation would apply to it.
+
+## Enough
+
+Sorry to put you through that long terrible read. I hope it sheds some light on some of the decisions I made in developing INotify. It's not perfect. But I've enjoyed success with it.
+
+One thing I'd like to change is the storing of the dependencies at an object instance level and move them to a static level. Most classes will always have the same dependencies, so re-storing and re-making those dependencies for every instance is a performance and memory detractor. Technically the only thing would need to be stored at an instance level would be the run-time instanced-based conditional dependencies.
+
+I wouldn't mind figuring out a way to automatically create the dependencies also. The manual method works, but create boiler-plate code and is only as good as the developer defines the dependencies. So there will always be that margin of error.
