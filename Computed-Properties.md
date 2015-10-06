@@ -18,7 +18,8 @@ public int MyMultipliedProperty
 C# 6.0
 
 ```c#
-public int MyMultipliedProperty => GetValue(() => MyMultipliedProperty, () => MyProperty1 * MyProperty2);
+public int MyMultipliedProperty => GetValue(() => MyMultipliedProperty, 
+                                            () => MyProperty1 * MyProperty2);
 ```
 
 ## Caching
