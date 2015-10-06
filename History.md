@@ -24,66 +24,70 @@ After awhile as my application progressed and I began implementing more and more
 
 One of them looked something like the following code. 
 
-	class BaseClass
-	{
-		public int A { get; set; }
-		public virtual int B { get; set; }
-		
-		public virtual int C
-		{ 
-			get
-			{
-				return A + B;
-			} 
-			set {}
-		}
+```c#
+class BaseClass
+{
+	public int A { get; set; }
+	public virtual int B { get; set; }
+	
+	public virtual int C
+	{ 
+		get
+		{
+			return A + B;
+		} 
+		set {}
 	}
+}
 
-	class NextClass : BaseClass
-	{
-		public override int B
-		{ 
-			get
-			{
-				return A + C;
-			} 
-			set {}
-		}
-		
-		public override int C { get; set; }
+class NextClass : BaseClass
+{
+	public override int B
+	{ 
+		get
+		{
+			return A + C;
+		} 
+		set {}
 	}
+	
+	public override int C { get; set; }
+}
+```
 
 You can see that in the base class only C property has dependencies on A and B. In the inherited class however, the properties are redefined to state that C has no dependencies and instead B is dependent on A and C. I wouldn't normally recommend writing code in this manner, but the engineering logic being defined drove the code to be implemented in this manner. This created havoc. When Debugging, looping events is not exactly immediately apparent.
 
 Another scenario that could occur existed without the need for inheritance and looked like the following code. 
 
-	class BaseClass
-	{
-		public int A { get; set; }
-		public int B { get; set; }
-		public int C { get; set; }
-		public bool Switch { get; set; }
-		
-		public int D
-		{ 
-			get
-			{
-				return Switch ? 
-				       A + B : 
-					   C + E;
-			} 
-		}
-		
-		public int E
-		{ 
-			get
-			{
-				return Switch ? 
-				       C + D :
-					   A + B;
-			} 
-		}
+```c#
+class BaseClass
+{
+	public int A { get; set; }
+	public int B { get; set; }
+	public int C { get; set; }
+	public bool Switch { get; set; }
+	
+	public int D
+	{ 
+		get
+		{
+			return Switch ? 
+				   A + B : 
+				   C + E;
+		} 
 	}
+	
+	public int E
+	{ 
+		get
+		{
+			return Switch ? 
+				   C + D :
+				   A + B;
+		} 
+	}
+}
+```
 
 Here we see D depends on A and B when Switch is True. E depends on C and D when Switch is True. So long as Switch remains True all the dependencies will work. So my application would run fine for a long time. However when Switch became False, new dependencies were mapped reversing some of the dependencies, notably E becoming dependent on D whereas before the reverse had been true. Suddenly the application would hang in a circular event calling pattern and I was once again scratching my head while debugging.
 
@@ -109,36 +113,38 @@ In the application I was writing, great number of ViewModel objects could exist 
 
 The issue of computed properties is one that I didn't notice at first. When the engineers using the application began to configure very large projects, the issue reared its ugly head. Lets look at a simple example of the issue where it exits within just one class.
 
-	class BaseClass
-	{
-		// properties
-		public int A { get; set; }
-		public int B { get; set; }
-		public int C { get; set; }
-		public int D { get; set; }
-		public int E { get; set; }
-		public int F { get; set; }
-		public int G { get; set; }
-		public int H { get; set; }
-		
-		//computed properties
-		public int AB => A + B;
-		public int CD => C + D;
-		public int EF => E + F;
-		public int GH => G + H;
-		
-		// AB computed properties 
-		public int ABCD => AB + CD;
-		public int ABEF => AB + EF;
-		public int ABGH => AB + GH;
-		
-		// CD computed properties
-		public int CDEF => CD + EF;
-		public int CDGH => CD + GH;
-		
-		// EF computed properties
-		public int EFGH => EF + GH;
-	}
+```c#
+class BaseClass
+{
+	// properties
+	public int A { get; set; }
+	public int B { get; set; }
+	public int C { get; set; }
+	public int D { get; set; }
+	public int E { get; set; }
+	public int F { get; set; }
+	public int G { get; set; }
+	public int H { get; set; }
+	
+	//computed properties
+	public int AB => A + B;
+	public int CD => C + D;
+	public int EF => E + F;
+	public int GH => G + H;
+	
+	// AB computed properties 
+	public int ABCD => AB + CD;
+	public int ABEF => AB + EF;
+	public int ABGH => AB + GH;
+	
+	// CD computed properties
+	public int CDEF => CD + EF;
+	public int CDGH => CD + GH;
+	
+	// EF computed properties
+	public int EFGH => EF + GH;
+}
+```
 
 Here we see that if you were to bind all these properties to a ViewModel that some of the computed properties are going to be called multiple times. In fact, to read the bottom six properties, each of the 4 middle computed properties (AB, CD, EF, GH) would have to be called up to 3 times each. If properties A through H don't change value, then we know these first set of computed properties won't change their value and should not spend the time recalculating their values. If you can imagine this issue expanded across a much more complicated ViewModel structure laid out in a multi-level hierarchical architecture, the issue starts to degrade performance quite visibly.
 
