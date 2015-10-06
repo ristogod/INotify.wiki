@@ -14,3 +14,5 @@ Give this property, here is how you would express this in the constructor.
 		          .DependsOnProperty(() => MyProperty1)
 				  .DependsOnProperty(() => MyProperty2);
 	}
+
+Before we get into Advanced Property Dependencies we should probably address some other notable features.
