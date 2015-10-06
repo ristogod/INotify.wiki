@@ -14,6 +14,6 @@ INotify is an assembly of two main abstract base classes intended to easily impl
 * [Making Classes Notifiable](Making-Classes-Notifiable)
 * [Creating Properties](Creating-Properties)
 * [Computed Properties](Computed-Properties)
-* [Defining Property Dependencies](Defining-Property-Dependencies)
+* [Property Dependencies](Property-Dependencies)
 * [Initializing Properties](Initializing-Properties)
 * More to come!
