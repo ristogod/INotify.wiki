@@ -14,4 +14,5 @@ INotify is an assembly of two main abstract base classes intended to easily impl
 * [Making your ViewModels Notifiable](Making-your-ViewModels-Notifiable)
 * [Creating Properties](Creating-Properties)
 * [Computed Properties](Computed-Properties)
+* [Defining Property Dependencies](Defining-Property-Dependencies)
 * More to come!
