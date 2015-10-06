@@ -4,14 +4,22 @@ Sometimes you have a property that is read-only comprised of a getter and no set
 	
 traditional C#
 
-	public int MyMultipliedProperty
-	{
-		get { GetValue(() => MyMultipliedProperty, () => MyProperty1 * MyProperty2); }
+```c#
+public int MyMultipliedProperty
+{
+	get 
+	{ 
+		return GetValue(() => MyMultipliedProperty, 
+	                    () => MyProperty1 * MyProperty2); 
 	}
+}
+```
 	
 C# 6.0
 
-    public int MyMultipliedProperty => GetValue(() => MyMultipliedProperty, () => MyProperty1 * MyProperty2);
+```c#
+public int MyMultipliedProperty => GetValue(() => MyMultipliedProperty, () => MyProperty1 * MyProperty2);
+```
 
 ## Caching
 
