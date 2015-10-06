@@ -170,7 +170,7 @@ NotifyingCollection\<T> like Notifier is an abstract class. To use it you would 
 
 ## Delayed Grouped Notifying
 
-The last major issue I had was a very mysterious and confusing one and happened long enough ago that I can't exactly remember the particular scenario that forced the issue. So I'm going to generalize vaguely what happened. Sometimes a property double depended on another property through a chain or property dependencies. It did cause any circular issues, but it did kind create a sort of race type issue where the UI wouldn't always respond correctly. Anyway, despite specifics it did expose again to us another issue and possible optimization.
+The last major issue I had was a very mysterious and confusing one and happened long enough ago that I can't exactly remember the particular scenario that forced the issue. So I'm going to generalize vaguely what happened. Sometimes a property double depended on another property through a chain or property dependencies. It didn't cause any circular issues, but it did kind create a sort of race type issue where the UI wouldn't always respond correctly. Anyway, despite specifics it did expose again to us another issue and possible optimization.
 
 If there ever was a chance that in changing one property value, it would affect another property value two or more times, it would be best not to do any notifying until that property value had a chance to finalize its value. However as it was, the Views and their Binding as well as the INotify classes were both listening to the same events, PropertyChanged and CollectionChanged. So the View would respond to changes at the same time Notifier would react and fire off the next set of notifications based on dependencies. 
 
