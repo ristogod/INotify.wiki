@@ -12,17 +12,20 @@ GetValue and SetValue utilize generics through inference into the expressions pa
 
 Expressions are done with lambda statements and look like so.
 
-	
-	() => MyProperty
+```c#
+() => MyProperty
+```
 
 ## Simple Property
 
 Here is what a simple property with a getter and a setter looks like. Notice the use of GetValue and SetValue. Also, we won't want to use backing fields. Instead the expression serves as the replacement to any backing field.
-	
-	public int MyProperty
-	{
-		get { return GetValue(() => MyProperty); }
-		set { SetValue(value, () => MyProperty); }
-	}
+
+```c#
+public int MyProperty
+{
+	get { return GetValue(() => MyProperty); }
+	set { SetValue(value, () => MyProperty); }
+}
+```
 
 If you simply wanted to make ViewModels with this most basic and rudimentary structure consisting of only simple properties, this would be enough to have a working class that functionally implements INotifyPropertyChanged.
