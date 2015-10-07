@@ -198,3 +198,90 @@ public class ItemList : NotifyingCollection<Item>
     public int Total => GetValue(() => Total, this.Sum(item => item.Value));
 }
 ```
+
+## Combined Example
+
+Here's an example of all the possible ways to define dependencies.
+
+```c#
+public class MyViewModel : Notifier
+{
+	public MyViewModel()
+	{
+		PropertyOf(() => Total).DependsOnProperty(() => NumberPairLists)
+		                       .DependsOnCollection(() => NumberPairLists)
+							   .DependsOnCollectionItemProperty((NumberPairList numberPairList) => numberPairList.Total);
+	
+		InitializeValue(new NotifyingList<NumberPairList>(), () => NumberPairLists);
+	}
+	
+	public NotifyingList<NumberPairList> NumberPairLists => GetValue(() => NumberPairLists);
+	
+	public int Total => GetValue(() => Total, () => NumberPairLists.Sum(numberPairList => numberPairList.Total));
+}
+
+public class NumberPairList : NotifyingCollection<NumberPair>
+{
+    public NumberPairList()
+    {
+		PropertyOf(() => Value1Total).DependsOnThisCollection()
+		                             .DependsOnThisCollectionItemProperty((NumberPair numberPair) => numberPair.Value1);
+									 
+		PropertyOf(() => Value2Total).DependsOnThisCollection()
+		                             .DependsOnThisCollectionItemProperty((NumberPair numberPair) => numberPair.Value2);
+									 
+		PropertyOf(() => SumTotal).DependsOnThisCollection()
+		                          .DependsOnThisCollectionItemProperty((NumberPair numberPair) => numberPair.Sum);
+									 
+		PropertyOf(() => DifferenceTotal).DependsOnThisCollection()
+		                                 .DependsOnThisCollectionItemProperty((NumberPair numberPair) => numberPair.Difference);
+									 
+		PropertyOf(() => ProductTotal).DependsOnThisCollection()
+		                              .DependsOnThisCollectionItemProperty((NumberPair numberPair) => numberPair.Product);
+									  
+		PropertyOf(() => Total).DependsOnProperty(() => Value1Total)
+		                       .DependsOnProperty(() => Value2Total)
+							   .DependsOnProperty(() => SumTotal)
+							   .DependsOnProperty(() => DifferenceTotal)
+							   .DependsOnProperty(() => ProductTotal);
+    }
+
+    public int Value1Total => GetValue(() => Value1Total, this.Sum(numberPair => numberPair.Value1));
+    public int Value2Total => GetValue(() => Value2Total, this.Sum(numberPair => numberPair.Value2));
+    public int SumTotal => GetValue(() => SumTotal, this.Sum(numberPair => numberPair.Sum));
+    public int DifferenceTotal => GetValue(() => DifferenceTotal, this.Sum(numberPair => numberPair.Difference));
+    public int ProductTotal => GetValue(() => ProductTotal, this.Sum(numberPair => numberPair.Product));
+	public int Total => GetValue(() = Total, () => Value1Total + Value2Total + SumTotal + DifferenceTotal + ProductTotal); 
+}
+
+public class NumberPair : Notifier
+{
+	public NumberPair()
+	{
+		PropertyOf(() => Sum).DependsOnProperty(() => Value1)
+		                     .DependsOnProperty(() => Value2);
+							 
+		PropertyOf(() => Difference).DependsOnProperty(() => Value1)
+		                            .DependsOnProperty(() => Value2);
+							 
+		PropertyOf(() => Product).DependsOnProperty(() => Value1)
+		                         .DependsOnProperty(() => Value2);
+	}
+
+    public int Value1
+    {
+        get { return GeValue(() => Value1); }
+        set { SetValue(value, () => Value1); }
+    }
+	
+    public int Value2
+    {
+        get { return GeValue(() => Value2); }
+        set { SetValue(value, () => Value2); }
+    }
+	
+	public int Sum => GetValue(() => Sum, () => Value1 + Value2);
+	public int Difference => GetValue(() => Difference, () => Value1 - Value2);
+	public int Product => GetValue(() => Product, () => Value1 * Value2);
+}
+```
