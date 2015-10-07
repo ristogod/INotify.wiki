@@ -9,7 +9,7 @@ public int MyMultipliedProperty => GetValue(() => MyMultipliedProperty,
 											() => MyProperty1 * MyProperty2);
 ```
 
-Give this property, here is how you would express this in the constructor.
+Given this property, here is how you would express this in the constructor.
 
 ```c#
 public MyViewModel()
