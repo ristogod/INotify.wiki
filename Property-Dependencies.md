@@ -1,4 +1,4 @@
-## Simple Dependencies
+## Dependencies
 
 Using computed properties causes us to have to define dependencies. Unlike some of the fancier libraries that automatically discover and map dependencies, INotify requires you to define them manually. While this may seem inconvenient, it does provide you with total control over the process and gives you the tools to break circular dependency notification patterns that can occur in very complex code.
 
