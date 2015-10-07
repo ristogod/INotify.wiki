@@ -14,9 +14,8 @@ Given this property, here is how you would express this in the constructor.
 ```c#
 public MyViewModel()
 {
-	PropertyOf(() => MyMultipliedProperty)
-			  .DependsOnProperty(() => MyProperty1)
-			  .DependsOnProperty(() => MyProperty2);
+	PropertyOf(() => MyMultipliedProperty).DependsOnProperty(() => MyProperty1)
+			                      .DependsOnProperty(() => MyProperty2);
 }
 ```
 
@@ -109,3 +108,30 @@ public class MyClass : Notifier
 ```
 
 Calling `PropertyOf` method returns a `PropertyDependencyMapper` which has the reference scope method `DependsOnReferenceProperty` used to set dependencies. 
+
+### Collections as References
+
+When a property depends on another that references a collection where the logic is aggregate, you'll need to use the `DependsOnCollection` method found on `PropertyDependencyMapper`.
+
+The following example displays how this is done.
+
+```c#
+public class MyClass : Notifier
+{
+	public MyClass()
+	{
+		PropertyOf(() => Total).DependsOnProperty(() => Numbers)
+		                       .DependsOnCollection(() => Numbers);
+	
+		InitializeValue(new NotifyingList<int>(), () => Numbers);
+	}
+	
+	public NotifyingList<int> Numbers
+	{
+		get { return GeValue(() => Numbers); }
+		set { SetValue(value, () => Numbers); }
+	}
+	
+	public int Total => GetValue(() => Total, () => Numbers.Sum());
+}
+```
