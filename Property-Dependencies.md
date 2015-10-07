@@ -172,3 +172,29 @@ public class MyClass : Notifier
 	public int Total => GetValue(() => Total, () => Items.Sum(item => item.Value));
 }
 ```
+
+For a `NotifyingCollection<T>`, `PropertyDependencyMapper` exposes the `DependsOnThisCollectionItemProperty`.
+
+It is used as such.
+
+```c#
+public class Item : Notifier
+{
+    public int Value
+    {
+        get { return GeValue(() => Value); }
+        set { SetValue(value, () => Value); }
+    }
+}
+
+public class ItemList : NotifyingCollection<Item>
+{
+    public ItemList()
+    {
+        PropertyOf(() => Total).DependsOnThisCollection()
+		                       .DependsOnThisCollectionItemProperty((Item item) => item.Value);
+    }
+
+    public int Total => GetValue(() => Total, this.Sum(item => item.Value));
+}
+```
