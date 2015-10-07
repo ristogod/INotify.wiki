@@ -59,7 +59,7 @@ When using `NotifyingCollection<T>`, `PropertyDependencyMapper` adds another cla
 ```c#
 public class NumberList : NotifyingCollection<int>
 {
-    public SwitchList()
+    public NumberList()
     {
         PropertyOf(() => Total).DependsOnThisCollection();
     }
