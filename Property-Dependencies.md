@@ -135,3 +135,40 @@ public class MyClass : Notifier
 	public int Total => GetValue(() => Total, () => Numbers.Sum());
 }
 ```
+
+### Collection Items as References
+
+Perhaps a property depends on a property of a reference type, where that reference type is used in collection, effectively making your property depend on multiple properties. `PropertyDependencyMapper` exposes the `DependsOnCollectionItemProperty` method for that.
+
+This example shows how to deal with that situation.
+
+```c#
+public class Item : Notifier
+{
+    public int Value
+    {
+        get { return GeValue(() => Value); }
+        set { SetValue(value, () => Value); }
+    }
+}
+
+public class MyClass : Notifier
+{
+	public MyClass()
+	{
+		PropertyOf(() => Total).DependsOnProperty(() => Items)
+		                       .DependsOnCollection(() => Items)
+							   .DependsOnCollectionItemProperty(() => Items, (Item item) => item.Value);
+	
+		InitializeValue(new NotifyingList<Item>(), () => Items);
+	}
+	
+	public NotifyingList<Item> Items
+	{
+		get { return GeValue(() => Items); }
+		set { SetValue(value, () => Items); }
+	}
+	
+	public int Total => GetValue(() => Total, () => Items.Sum(item => item.Value));
+}
+```
