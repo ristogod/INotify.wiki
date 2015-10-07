@@ -95,7 +95,7 @@ public class MyClass : Notifier
 		PropertyOf(() => ItemValuePlusOne).DependsOnProperty(() => MyItem)
 		                                  .DependsOnReferenceProperty(() => MyItem, (Item item) => item.Value);
 	
-		InitializeValue(new ReferencedClass(), () => MyReference);
+		InitializeValue(new ReferencedClass(), () => MyItem);
 	}
 	
 	public Item MyItem
