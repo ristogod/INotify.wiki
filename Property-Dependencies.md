@@ -23,7 +23,7 @@ public MyViewModel()
 
 There are two dependency scopes that we must concern ourselves with when identifying dependencies. One is class scope and the other is reference scope.
 
-### Class Scope
+## Class Scope
 
 Class Scope simply means that a property depends on another property that exists within the same class as itself.
 
@@ -69,7 +69,7 @@ public class NumberList : NotifyingCollection<int>
 
 The collection above is doing an aggregate function `Sum` on it's referenced items, in this case the items are integers. If you add or remove integers from the collection, it affects the class scope `Total` property, effectively making that property dependent on the class/collection itself.
 
-### Reference Scope
+## Reference Scope
 
 Reference Scope is when either a property refers to a class, or a collection refers to many classes, where that/those class(es) has properties which there are dependencies on.
 
@@ -109,7 +109,7 @@ public class MyClass : Notifier
 
 Calling `PropertyOf` method returns a `PropertyDependencyMapper` which has the reference scope method `DependsOnReferenceProperty` used to set dependencies. 
 
-### Collections as References
+## Collections as References
 
 When a property depends on another that references a collection where the logic is aggregate, you'll need to use the `DependsOnCollection` method found on `PropertyDependencyMapper`.
 
@@ -136,7 +136,7 @@ public class MyClass : Notifier
 }
 ```
 
-### Collection Items as References
+## Collection Items as References
 
 Perhaps a property depends on a property of a reference type, where that reference type is used in collection, effectively making your property depend on multiple properties. `PropertyDependencyMapper` exposes the `DependsOnCollectionItemProperty` method for that.
 
