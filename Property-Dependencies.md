@@ -14,8 +14,8 @@ Given this property, here is how you would express this in the constructor.
 ```c#
 public MyViewModel()
 {
-	PropertyOf(() => MyMultipliedProperty).DependsOnProperty(() => MyProperty1)
-			                      .DependsOnProperty(() => MyProperty2);
+    PropertyOf(() => MyMultipliedProperty).DependsOnProperty(() => MyProperty1)
+                                          .DependsOnProperty(() => MyProperty2);
 }
 ```
 
