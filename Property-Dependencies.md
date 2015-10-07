@@ -20,4 +20,52 @@ public MyViewModel()
 }
 ```
 
-Before we get into Advanced Property Dependencies we should probably address some other notable features.
+## Dependency Scopes
+
+There are two dependency scopes that we must concern ourselves with when identifying dependencies. One is class scope and the other is reference scope.
+
+### Class Scope
+
+Class Scope simply means that a property depends on another property that exists within the same class as itself.
+
+Here is an example class scope dependency within a Notifier:
+
+```c#
+public class SwitchViewModel : Notifier
+{
+    public SwitchViewModel()
+    {
+        PropertyOf(() => IsOff).DependsOnProperty(() => IsOn);
+    }
+
+    public bool IsOn
+    {
+        get { return GetValue(() => IsOn); }
+        set { SetValue(value, () => IsOn); }
+    }
+
+    public bool IsOff
+    {
+        get { return GetValue(() => IsOff, () => !IsOn); }
+        set { IsOn = !value; }
+    }
+}
+```
+
+Calling `PropertyOf` method returns a `PropertyDependencyMapper` which has the class scope method `DependsOnProperty` used to set dependencies. 
+
+When using `NotifyingCollection<T>`, `PropertyDependencyMapper` adds another class scope method `DependsOnThisCollection`.
+
+```c#
+public class NumberList : NotifyingCollection<int>
+{
+    public SwitchList()
+    {
+        PropertyOf(() => Total).DependsOnThisCollection();
+    }
+
+    public int Total => GetValue(() => Total, this.Sum());
+}
+```
+
+The collection above is doing an aggregate function `Sum` on it's referenced items, in this case the items are integers. If you add or remove integers from the collection, it affects the class scope `Total` property, effectively making that property dependent on the class/collection itself.
