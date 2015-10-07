@@ -69,3 +69,43 @@ public class NumberList : NotifyingCollection<int>
 ```
 
 The collection above is doing an aggregate function `Sum` on it's referenced items, in this case the items are integers. If you add or remove integers from the collection, it affects the class scope `Total` property, effectively making that property dependent on the class/collection itself.
+
+### Reference Scope
+
+Reference Scope is when either a property refers to a class, or a collection refers to many classes, where that/those class(es) has properties which there are dependencies on.
+
+When there are reference scopes, there usually are class scopes that go with them, but not necessarily the other way around.
+
+Here is an example of reference scope properties as dependencies.
+
+```c#
+public class Item : Notifier
+{
+	public int Value
+	{
+		get { return GeValue(() => Value); }
+		set { SetValue(value, () => Value); }
+	}
+}
+
+public class MyClass : Notifier
+{
+	public MyClass()
+	{
+		PropertyOf(() => ItemValuePlusOne).DependsOnProperty(() => MyItem)
+		                                  .DependsOnReferenceProperty(() => MyItem, (Item item) => item.Value);
+	
+		InitializeValue(new ReferencedClass(), () => MyReference);
+	}
+	
+	public Item MyItem
+	{
+		get { return GeValue(() => MyItem); }
+		set { SetValue(value, () => MyItem); }
+	}
+	
+	public int ItemValuePlusOne => GetValue(() => ItemValuePlusOne, () => MyItem.Value + 1);
+}
+```
+
+Calling `PropertyOf` method returns a `PropertyDependencyMapper` which has the reference scope method `DependsOnReferenceProperty` used to set dependencies. 
