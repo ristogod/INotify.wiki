@@ -17,7 +17,7 @@ INotify is an assembly of two main abstract base classes intended to easily impl
 * [Initializing Properties](Initializing-Properties)
 * [Collection Properties](Collection-Properties)
 * [Property Dependencies](Property-Dependencies)
-* More to come!
+* [Inheritance](Inheritance)
 
 #### Warning!
 
