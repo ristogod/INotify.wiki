@@ -1,3 +1,7 @@
+[Next >](History)
+
+***
+
 # Welcome to the INotify wiki!
 
 INotify is an assembly of two main abstract base classes intended to easily implement the INotifying interfaces most often used in Wpf. The two main classes are `Notifier` and `NotifyingCollection<T>`. This assembly has gone through 18 major revisions over the period of 5+ years before being released to the general public.
@@ -16,3 +20,7 @@ One thing to note when reading through this wiki is that most of my code example
 ## NuGet
 
 INotify can be installed as a NuGet package found [here](https://www.nuget.org/packages/INotify.Wpf/).
+
+***
+
+[Next >](History)
