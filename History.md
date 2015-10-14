@@ -1,4 +1,4 @@
-[< Previous (Home)](Home) | [Next (Making Classes Notifiable) >](Making-Classes-Notifiable)
+[<<< Previous (Home)](Home) | [Next (Making Classes Notifiable) >>>](Making-Classes-Notifiable)
 
 ***
 
@@ -216,4 +216,4 @@ I wouldn't mind figuring out a way to automatically create the dependencies also
 
 ***
 
-[< Previous (Home)](Home) | [Next (Making Classes Notifiable) >](Making-Classes-Notifiable)
+[<<< Previous (Home)](Home) | [Next (Making Classes Notifiable) >>>](Making-Classes-Notifiable)
