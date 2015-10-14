@@ -1,3 +1,7 @@
+[< Previous (History)](History) | [Next (Creating Properties) >](Creating-Properties)
+
+***
+
 # Notifier
 
 If you want to make a ViewModel (or any class really) Notifiable, simply inherit from `Notifier`.
@@ -21,3 +25,7 @@ public class MyNotifyingList : NotifyingCollection<T>
 {
 }
 ```
+
+***
+
+[< Previous (History)](History) | [Next (Creating Properties) >](Creating-Properties)
