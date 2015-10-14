@@ -1,3 +1,4 @@
+* [Home](Home)
 * [History](History)
 * [Making Classes Notifiable](Making-Classes-Notifiable)
 * [Creating Properties](Creating-Properties)
