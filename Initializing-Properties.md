@@ -1,4 +1,4 @@
-[<<< Previous (Computed Properties)](Computed-Properties) | [Next (Collection Properties)](Collection-Properties)
+[<<< Previous (Computed Properties)](Computed-Properties) | [Next (Collection Properties) >>>](Collection-Properties)
 
 ***
 
@@ -26,4 +26,4 @@ public NotifyingList<ItemViewModel> Items=> GetValue(() => Items);
 
 ***
 
-[<<< Previous (Computed Properties)](Computed-Properties) | [Next (Collection Properties)](Collection-Properties)
+[<<< Previous (Computed Properties)](Computed-Properties) | [Next (Collection Properties) >>>](Collection-Properties)
