@@ -43,3 +43,7 @@
     * [Collection Items as References](Property-Dependencies#collection-items-as-references)
     * [Combined Example](Property-Dependencies#combined-example)
 * [Inheritance](Inheritance)
+    * [Inheritance](Inheritance#inheritance)
+    * [Overrides](Inheritance#overrides)	
+        * [Redefined](Inheritance#redefined)
+        * [Extended](Inheritance#extended)
