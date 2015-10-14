@@ -105,7 +105,7 @@ When overriding two basic scenarios can occurr.
 
 ### Redefined
 
-In this situation we need a way to insure that any dependencies created in the base class for our redefined property are discarded. We do this using the `OverridesWithoutBaseReference` method. Using the above example here is how that would look for the `MyClass` class.
+In this situation we need a way to insure that any dependencies created in the base class for our redefined property are discarded. We do this using the `OverridesWithoutBaseReference()` method. Using the above example here is how that would look for the `MyClass` class.
 
 ```c#
 public class MyClass : MyBaseClass
@@ -130,7 +130,7 @@ public class MyClass : MyBaseClass
 }
 ```
 
-Just remember that the order in which you call your methods from the `PropertyDependencyMapper` matters. So make sure to call `OverridesWithoutBaseReference` before an additional dependency declarations. Below is an example of it being done wrong. 
+Just remember that the order in which you call your methods from the `PropertyDependencyMapper` matters. So make sure to call `OverridesWithoutBaseReference()` before an additional dependency declarations. Below is an example of it being done wrong. 
 
 ```c#
 // this is done in the wrong order
@@ -140,7 +140,7 @@ PropertyOf(() => Solution).DependsOnProperty(() => Value1)
 
 ```
 
-This would first create dependencies on `Value1` & `Value3` and then when `OverridesWithoutBaseReference` occurs, it would simply wipe out those dependencies, which is not what we want in the scope of this class.
+This would first create dependencies on `Value1` & `Value3` and then when `OverridesWithoutBaseReference()` occurs, it would simply wipe out those dependencies, which is not what we want in the scope of this class.
 
 ### Extended
 
@@ -182,7 +182,7 @@ public class MyClass : MyBaseClass
 }
 ```
 
-In this scenario because the override does refer to the base property, all of the base property dependencies are still valid. Therefore we not need to call `OverridesWithoutBaseReference`. 
+In this scenario because the override does refer to the base property, all of the base property dependencies are still valid. Therefore we not need to call `OverridesWithoutBaseReference()`. 
 
 Here is how it would look the Notifier pattern is applied.
 
