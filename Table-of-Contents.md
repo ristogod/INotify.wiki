@@ -29,6 +29,7 @@
     * [GetValue()](Computed-Properties#getvalue) 
     * [Caching](Computed-Properties#caching) 
 * [Initializing Properties](Initializing-Properties)
+    * [InitializeValue()](Initializing-Properties#initializevalue)
 * [Collection Properties](Collection-Properties)
 * [Property Dependencies](Property-Dependencies)
 * [Inheritance](Inheritance)
