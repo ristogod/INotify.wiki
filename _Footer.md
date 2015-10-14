@@ -2,6 +2,7 @@
 
 * [Home](Home)
 * [History](History)
+    * [First Attempt](History#first-attempt)
 * [Making Classes Notifiable](Making-Classes-Notifiable)
 * [Creating Properties](Creating-Properties)
 * [Computed Properties](Computed-Properties)
