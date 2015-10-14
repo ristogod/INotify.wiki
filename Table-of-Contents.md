@@ -26,6 +26,8 @@
     * [Expressions](Creating-Properties#expressions) 	
     * [Simple Property](Creating-Properties#simple-property) 
 * [Computed Properties](Computed-Properties)
+    * [GetValue()](Computed-Properties#getvalue) 
+    * [Caching](Computed-Properties#caching) 
 * [Initializing Properties](Initializing-Properties)
 * [Collection Properties](Collection-Properties)
 * [Property Dependencies](Property-Dependencies)
