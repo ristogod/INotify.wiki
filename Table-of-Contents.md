@@ -30,7 +30,7 @@
     * [Caching](Computed-Properties#caching) 
 * [Initializing Properties](Initializing-Properties)
     * [InitializeValue()](Initializing-Properties#initializevalue)
-* [Collections](Collections)
+* [Collection Properties](Collections-Properties)
     * [Collections](Collection-Properties#collections)
     * [NotifyingList\<T>](Collection-Properties#notifyinglistt)	
     * [NotifyingCollection\<T>](Collection-Properties#notifyingcollectiont)	
