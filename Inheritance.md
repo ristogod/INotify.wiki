@@ -1,3 +1,7 @@
+[<<< Previous (Property Dependencies)](Property-Dependencies)
+
+***
+
 ## Inheritance
 
 Inheritance allows for a new problem that has to be solved, namely the use of the `override` statement. Whatever dependencies that might have been true in a base class may suddenly be false in a class that inherits from it.
@@ -232,3 +236,7 @@ public class MyClass : MyBaseClass
 	}
 }
 ```
+
+***
+
+[<<< Previous (Property Dependencies)](Property-Dependencies)
