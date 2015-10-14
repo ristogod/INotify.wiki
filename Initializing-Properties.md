@@ -1,3 +1,7 @@
+[<<< Previous (Computed Properties)](Computed-Properties) | [Next (Collection Properties)](Collection-Properties)
+
+***
+
 ## InitializeValue()
 
 Just like `SetValue()`, `InitializeValue()` will set a properties value. However, it will not cause a `PropertyChanged` event to occur. This makes it an ideal replacement for backing field initialization and should occur within the classes constructor.
@@ -19,3 +23,7 @@ public MyViewModel()
 
 public NotifyingList<ItemViewModel> Items=> GetValue(() => Items);
 ```
+
+***
+
+[<<< Previous (Computed Properties)](Computed-Properties) | [Next (Collection Properties)](Collection-Properties)
