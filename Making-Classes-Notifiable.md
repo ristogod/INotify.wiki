@@ -1,4 +1,4 @@
-[< Previous (History)](History) | [Next (Creating Properties) >](Creating-Properties)
+[<<< Previous (History)](History) | [Next (Creating Properties) >>>](Creating-Properties)
 
 ***
 
@@ -28,4 +28,4 @@ public class MyNotifyingList : NotifyingCollection<T>
 
 ***
 
-[< Previous (History)](History) | [Next (Creating Properties) >](Creating-Properties)
+[<<< Previous (History)](History) | [Next (Creating Properties) >>>](Creating-Properties)
