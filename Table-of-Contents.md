@@ -19,6 +19,8 @@
 	* [Minor Maintenance](History#minor-maintenance)
 	* [Enough](History#enough)
 * [Making Classes Notifiable](Making-Classes-Notifiable)
+    * [Notifier](Making-Classes-Notifiable#notifier)
+    * [NotifyingCollection\<T>](Making-Classes-Notifiable#notifyingcollectiont)
 * [Creating Properties](Creating-Properties)
 * [Computed Properties](Computed-Properties)
 * [Initializing Properties](Initializing-Properties)
