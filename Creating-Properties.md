@@ -1,3 +1,7 @@
+[<<< Previous (Making Classes Notifiable)](Making-Classes-Notifiable) | [Next (Computed Properties) >>>](Computed-Properties)
+
+***
+
 ## GetValue() & SetValue()
 
 To create your basic property with a getter and a setter, you'll need to utilize two methods, `GetValue()` & `SetValue()`. There are various overloads to these methods which will be demonstrated throughout the documentation. Both `GetValue()` & `SetValue()` take expressions to reference properties and maintain typing.
@@ -29,3 +33,7 @@ public int MyProperty
 ```
 
 If you simply wanted to make ViewModels with this most basic and rudimentary structure consisting of only simple properties, this would be enough to have a working class that functionally implements `INotifyPropertyChanged`.
+
+***
+
+[<<< Previous (Making Classes Notifiable)](Making-Classes-Notifiable) | [Next (Computed Properties) >>>](Computed-Properties)
