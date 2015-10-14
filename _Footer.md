@@ -1,3 +1,5 @@
+## INotify Wiki Navigation
+
 * [Home](Home)
 * [History](History)
 * [Making Classes Notifiable](Making-Classes-Notifiable)
