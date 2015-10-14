@@ -1,3 +1,7 @@
+[<<< Previous (Initializing Properties)](Initializing-Properties) | [Next (Property Dependencies) >>>](Property-Dependencies)
+
+***
+
 ## Collections
 
 Collections are unique in that we are often more interested in the items referred to by the collection than the collection object itself. Microsoft recognized this and gave us `ObservableCollection<T>`. However, `ObservableCollection<T>` falls short of being ideal in many cases. INotify has taken everything `ObservableCollection<T>` does, combined it with everything `List<T>` does and made it inherit from `Notifier`.
@@ -76,3 +80,6 @@ public class SwitchViewModel : Notifier
 }
 ```
 
+***
+
+[<<< Previous (Initializing Properties)](Initializing-Properties) | [Next (Property Dependencies) >>>](Property-Dependencies)
