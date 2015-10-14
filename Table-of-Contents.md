@@ -2,6 +2,7 @@
 
 * [Home](Home)
 * [History](History)
+    * [Explanation](History#explanation)
     * [First Attempt](History#first-attempt)
 	* [3rd Parties](History#3rd-parties)
 	* [Issues](History#issues)
