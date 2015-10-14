@@ -47,3 +47,4 @@
     * [Overrides](Inheritance#overrides)	
         * [Redefined](Inheritance#redefined)
         * [Extended](Inheritance#extended)
+* [INotify NuGet Package](https://www.nuget.org/packages/INotify.Wpf/)
