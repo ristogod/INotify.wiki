@@ -10,3 +10,4 @@
 * [Property Dependencies](Property-Dependencies)
 * [Inheritance](Inheritance)
 * [Table of Contents](Table-of-Contents)
+* [INotify NuGet Package](https://www.nuget.org/packages/INotify.Wpf/)
