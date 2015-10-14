@@ -206,4 +206,4 @@ Sorry to put you through that long terrible read. I hope it sheds some light on 
 
 One thing I'd like to change is the storing of the dependencies at an object instance level and move them to a static level. Most classes will always have the same dependencies, so re-storing and re-making those dependencies for every instance is a performance and memory detractor. Technically the only thing would need to be stored at an instance level would be the run-time instanced-based conditional dependencies.
 
-I wouldn't mind figuring out a way to automatically create the dependencies also. The manual method works, but create boiler-plate code and is only as good as the developer defines the dependencies. So there will always be that margin of error.
+I wouldn't mind figuring out a way to automatically create the dependencies also. The manual method works, but creates boiler-plate code and is only as good as the developer defines the dependencies. So there will always be that margin of error.
