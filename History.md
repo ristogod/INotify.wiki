@@ -1,3 +1,9 @@
+[< Previous (Home)](Home) | [Next (Making Classes Notifiable) >](Making-Classes-Notifiable)
+
+***
+
+## Explanation
+
 Let me try to explain the history of this library. Keep in mind this will be a long read and I only recommend it if you really question why INotify is written the way it is and want to understand some of the design choices.
 
 I was in a job that required me to rewrite a very complicated distributed application that focused heavily on emulating real world electrical and mechanical engineering processes. The original application was written in Windows Forms, albeit written some what poorly in that it wasn't going to support a new set of requirements being asked. This is when we chose to rewrite and do so in Wpf.
@@ -207,3 +213,7 @@ Sorry to put you through that long terrible read. I hope it sheds some light on 
 One thing I'd like to change is the storing of the dependencies at an object instance level and move them to a static level. Most classes will always have the same dependencies, so re-storing and re-making those dependencies for every instance is a performance and memory detractor. Technically the only thing would need to be stored at an instance level would be the run-time instanced-based conditional dependencies.
 
 I wouldn't mind figuring out a way to automatically create the dependencies also. The manual method works, but creates boiler-plate code and is only as good as the developer defines the dependencies. So there will always be that margin of error.
+
+***
+
+[< Previous (Home)](Home) | [Next (Making Classes Notifiable) >](Making-Classes-Notifiable)
