@@ -1,3 +1,7 @@
+[<<< Previous (Inheritance)](Inheritance)
+
+***
+
 ## Conditional Dependencies
 
 Sometimes you run into a real world scenario that forces you to write code in such a manner that otherwise by design you most likely would not attempt to implement it in such a way.
@@ -148,3 +152,7 @@ public MyClass : MyBaseClass
 	private bool IsInverted() => Invert;
 }
 ```
+
+***
+
+[<<< Previous (Inheritance)](Inheritance)
