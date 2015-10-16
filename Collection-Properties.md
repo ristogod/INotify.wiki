@@ -1,4 +1,4 @@
-[<<< Previous (Initializing Properties)](Initializing-Properties) | [Next (Property Dependencies) >>>](Property-Dependencies)
+[<<< Previous (Initializing Properties)](Initializing-Properties) | [(Property Dependencies) Next >>>](Property-Dependencies)
 
 ***
 
@@ -82,4 +82,4 @@ public class SwitchViewModel : Notifier
 
 ***
 
-[<<< Previous (Initializing Properties)](Initializing-Properties) | [Next (Property Dependencies) >>>](Property-Dependencies)
+[<<< Previous (Initializing Properties)](Initializing-Properties) | [(Property Dependencies) Next >>>](Property-Dependencies)
