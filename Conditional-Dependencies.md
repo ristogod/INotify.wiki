@@ -1,4 +1,4 @@
-[<<< Previous (Inheritance)](Inheritance)
+**[<<< Previous (Inheritance)](Inheritance)**
 
 ***
 
@@ -155,4 +155,4 @@ public MyClass : MyBaseClass
 
 ***
 
-[<<< Previous (Inheritance)](Inheritance)
+**[<<< Previous (Inheritance)](Inheritance)**
