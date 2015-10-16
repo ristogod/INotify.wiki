@@ -1,4 +1,4 @@
-[<<< Previous (Making Classes Notifiable)](Making-Classes-Notifiable) | [Next (Computed Properties) >>>](Computed-Properties)
+[<<< Previous (Making Classes Notifiable)](Making-Classes-Notifiable) | [(Computed Properties) Next >>>](Computed-Properties)
 
 ***
 
@@ -36,4 +36,4 @@ If you simply wanted to make ViewModels with this most basic and rudimentary str
 
 ***
 
-[<<< Previous (Making Classes Notifiable)](Making-Classes-Notifiable) | [Next (Computed Properties) >>>](Computed-Properties)
+[<<< Previous (Making Classes Notifiable)](Making-Classes-Notifiable) | [(Computed Properties) Next >>>](Computed-Properties)
