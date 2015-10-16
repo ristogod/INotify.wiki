@@ -1,4 +1,4 @@
-[<<< Previous (Collection Properties)](Collection-Properties) | [(Inheritance) Next >>>](Inheritance)
+**[<<< Previous (Collection Properties)](Collection-Properties) | [(Inheritance) Next >>>](Inheritance)**
 
 ***
 
@@ -292,4 +292,4 @@ public class NumberPair : Notifier
 
 ***
 
-[<<< Previous (Collection Properties)](Collection-Properties) | [(Inheritance) Next >>>](Inheritance)
+**[<<< Previous (Collection Properties)](Collection-Properties) | [(Inheritance) Next >>>](Inheritance)**
