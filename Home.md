@@ -1,4 +1,4 @@
-[(History) Next >>>](History)
+**[(History) Next >>>](History)**
 
 ***
 
@@ -23,4 +23,4 @@ INotify can be installed as a NuGet package found [here](https://www.nuget.org/p
 
 ***
 
-[(History) Next >>>](History)
+**[(History) Next >>>](History)**
