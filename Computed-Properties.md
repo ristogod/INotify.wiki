@@ -1,4 +1,4 @@
-[<<< Previous (Creating Properties)](Creating-Properties) | [(Initializing Properties) Next >>>](Initializing-Properties)
+**[<<< Previous (Creating Properties)](Creating-Properties) | [(Initializing Properties) Next >>>](Initializing-Properties)**
 
 ***
 
@@ -34,4 +34,4 @@ Of course this has a side-effect that as it stands now the example given above i
 
 ***
 
-[<<< Previous (Creating Properties)](Creating-Properties) | [(Initializing Properties) Next >>>](Initializing-Properties)
+**[<<< Previous (Creating Properties)](Creating-Properties) | [(Initializing Properties) Next >>>](Initializing-Properties)**
