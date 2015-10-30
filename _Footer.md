@@ -10,5 +10,6 @@
 * [Property Dependencies](Property-Dependencies)
 * [Inheritance](Inheritance)
 * [Conditional Dependencies](Conditional-Dependencies)
+* [Triggering](Triggering)
 * [Table of Contents](Table-of-Contents)
 * [INotify NuGet Package](https://www.nuget.org/packages/INotify.Wpf/)
