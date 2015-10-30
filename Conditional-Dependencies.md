@@ -9,7 +9,7 @@ Sometimes you run into a real world scenario that forces you to write code in su
 Here is an example of conditional dependencies occurring that create circular notifications when all the dependencies are defined.
 
 ```c#
-public MyBaseClass
+public class MyBaseClass
 {
 	public int ValueA { get; set; }
 	public int ValueB { get; set; }
@@ -19,7 +19,7 @@ public MyBaseClass
 	public virtual int ValueY => ValueX + ValueC; 
 }
 
-public MyClass : MyBaseClass
+public class MyClass : MyBaseClass
 {	
 	public bool Invert { get; set; }
 	
@@ -33,7 +33,7 @@ Notice that in `MyClass` when the property `Invert` is set to true that `ValueX`
 Now lets make these classes Notifying with dependencies defined.
 
 ```c#
-public MyBaseClass : Notifier
+public class MyBaseClass : Notifier
 {
 	public MyBaseClass()
 	{
@@ -66,7 +66,7 @@ public MyBaseClass : Notifier
 	public virtual int ValueY => GetValue(() => ValueY, ValueX + ValueC); 
 }
 
-public MyClass : MyBaseClass
+public class MyClass : MyBaseClass
 {	
 	public MyBaseClass()
 	{
@@ -112,7 +112,7 @@ Up until now every example with method calls from `PropertyDependencyMapper` has
 Here is what `MyClass` would look like with the condition applied.
 
 ```c#
-public MyClass : MyBaseClass
+public class MyClass : MyBaseClass
 {	
 	public MyBaseClass()
 	{
@@ -133,7 +133,7 @@ public MyClass : MyBaseClass
 You can even re-factor so that instead of using a multiple identical anonymous delegates expressed as lambda expressions, you could use a common function both within the dependency definitions as well as the property itself.
 
 ```c#
-public MyClass : MyBaseClass
+public class MyClass : MyBaseClass
 {	
 	public MyBaseClass()
 	{
