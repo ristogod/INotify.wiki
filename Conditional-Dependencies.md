@@ -33,7 +33,7 @@ Notice that in `MyClass` when the property `Invert` is set to true that `ValueX`
 Now lets make these classes Notifying with dependencies defined.
 
 ```c#
-public MyBaseClass
+public MyBaseClass : Notifier
 {
 	public MyBaseClass()
 	{
