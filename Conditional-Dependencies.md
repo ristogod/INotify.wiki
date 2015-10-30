@@ -6,7 +6,7 @@
 
 Sometimes you run into a real world scenario that forces you to write code in such a manner that otherwise by design you most likely would not attempt to implement it in such a way.
 
-Here is an example of conditional dependencies occuring that create circular notifications when all the dependencies are defined.
+Here is an example of conditional dependencies occurring that create circular notifications when all the dependencies are defined.
 
 ```c#
 public MyBaseClass
@@ -84,7 +84,7 @@ public MyClass : MyBaseClass
 }
 ```
 
-The two properties that are overriden both refer to their base property. This means you shouldn't use the method `OverridesWithoutBaseReference()` and therefore all of the base class depencencies remain. The key thing to pay attention to here is the sum of the dependency definitions. If I isolate the two violators you can see the issue.
+The two properties that are overridden both refer to their base property. This means you shouldn't use the method `OverridesWithoutBaseReference()` and therefore all of the base class dependencies remain. The key thing to pay attention to here is the sum of the dependency definitions. If I isolate the two violators you can see the issue.
 
 #### Rule ValueY depends on ValueX
 
@@ -101,7 +101,7 @@ The two properties that are overriden both refer to their base property. This me
 		                        .DependsOnProperty(() => ValueC);
 ```
 
-With those two rules in place, when `ValueX` changes, it will alert `ValueY` to announce it's change, which will subsequently alert `ValueX` to announce it's change again, and so on and so on, creating an infinite loop of event invoking. Debugging infinite loops of that type are quite difficult. Often in real world scenarios the two offending properties won't be so closely chained together. It might be a string of many dependencies that result in the loop occuring.
+With those two rules in place, when `ValueX` changes, it will alert `ValueY` to announce it's change, which will subsequently alert `ValueX` to announce it's change again, and so on and so on, creating an infinite loop of event invoking. Debugging infinite loops of that type are quite difficult. Often in real world scenarios the two offending properties won't be so closely chained together. It might be a string of many dependencies that result in the loop occurring.
 
 So how do we fix this? `OverridesWithoutBaseReference()` can't be used because the properties do refer their base implementations. We need another mechanism.
 
@@ -130,7 +130,7 @@ public MyClass : MyBaseClass
 }
 ```
 
-You can even refactor so that instead of using a multiple identical anonymous delegates expressed as lambda expressions, you could use a common function both within the dependency definitions as well as the property itself.
+You can even re-factor so that instead of using a multiple identical anonymous delegates expressed as lambda expressions, you could use a common function both within the dependency definitions as well as the property itself.
 
 ```c#
 public MyClass : MyBaseClass
