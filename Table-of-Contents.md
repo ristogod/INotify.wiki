@@ -51,4 +51,8 @@
 * [Conditional Dependencies](Conditional-Dependencies)
     * [Conditional Dependencies](Conditional-Dependencies#conditional-dependencies)
     * [The `condition` Parameter](Conditional-Dependencies#the-condition-parameter)
+* [Triggering](Triggering)
+    * [Triggering Actions](Triggering#triggering-actions)
+        * [Property Dependency Definitions](Triggering#property-dependency-definitions)
+    * [Triggering Commands](Triggering#triggering-commands)
 * [INotify NuGet Package](https://www.nuget.org/packages/INotify.Wpf/)
