@@ -58,7 +58,7 @@ public void ValueXYChangedAction()
 
 You could pass anonymous delegates using lambda expressions as well. That would be the preferred syntax when the method you need to run requires arguments. You would wrap your method call so it is passed as an `Action`.
 
-### Commands
+## Triggering Commands
 
 Often in a ViewModel you'll have commands defined. It's common to trigger commands for different behaviors based on the value of properties changing. 
 
