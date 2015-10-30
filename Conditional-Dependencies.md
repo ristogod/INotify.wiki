@@ -1,4 +1,4 @@
-**[<<< Previous (Inheritance)](Inheritance)**
+**[<<< Previous (Inheritance)](Inheritance) | [(Triggering) Next >>>](Triggering)**
 
 ***
 
@@ -155,4 +155,4 @@ public class MyClass : MyBaseClass
 
 ***
 
-**[<<< Previous (Inheritance)](Inheritance)**
+**[<<< Previous (Inheritance)](Inheritance) | [(Triggering) Next >>>](Triggering)**
