@@ -1,4 +1,4 @@
-**[<<< Previous (Conditional Dependencies)](Conditional-Dependencies)**
+**[<<< Previous (Inheritance)](Inheritance)**
 
 ***
 
@@ -116,4 +116,4 @@ public class MyClass : Notifier
 
 ***
 
-**[<<< Previous (Conditional Dependencies)](Conditional-Dependencies)**
+**[<<< Previous (Inheritance)](Inheritance)**
