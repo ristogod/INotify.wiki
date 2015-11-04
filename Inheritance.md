@@ -1,4 +1,4 @@
-**[<<< Previous (Property Dependencies)](Property-Dependencies) | [(Conditional Dependencies) Next >>>](Conditional-Dependencies)**
+**[<<< Previous (Property Dependencies)](Property-Dependencies) | [(Triggering) Next >>>](Triggering)**
 
 ***
 
@@ -239,4 +239,4 @@ public class MyClass : MyBaseClass
 
 ***
 
-**[<<< Previous (Property Dependencies)](Property-Dependencies) | [(Conditional Dependencies) Next >>>](Conditional-Dependencies)**
+**[<<< Previous (Property Dependencies)](Property-Dependencies) | [(Triggering) Next >>>](Triggering)**
