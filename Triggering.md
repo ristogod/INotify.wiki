@@ -39,13 +39,14 @@ public int ValueXY => GetValue(() => ValueXY, () => ValueX * ValueY);
 
 Provided `ValueX` & `ValueY` have setters, you could use two property setters to run an action when either changes. However this doesn't express intent very well and is redundant to have to specify the action twice and further up the dependency tree.
 
-So resolve this, it can be expressed when property dependencies are defined using the `Execute(Action)` method like so.
+So resolve this, it can be expressed when property dependencies are defined using the `PropertyChangeFor()` indicator followed by the `Execute(Action)` method like so.
 ```c#
 public MyClass()
 {
 	PropertyOf(() => ValueXY).DependsOnProperty(() => ValueX)
-                             .DependsOnProperty(() => ValueY)
-							 .Execute(ValueXYChangedAction);
+                             .DependsOnProperty(() => ValueY);
+							 
+	PropertyChangeFor(() => ValueXY).Execute(ValueXYChangedAction);
 }
 
 public int ValueXY => GetValue(() => ValueXY, () => ValueX * ValueY);
@@ -75,15 +76,15 @@ public class MyClass : Notifier
 		ExampleCommand = new RelayCommand(MakeExample, CanMakeExample);
 
 		// executes cmd when property changes
-		PropertyOf(() => ValueX).Execute(ExampleCommand);
+		PropertyChangeFor(() => ValueX).Execute(ExampleCommand);
 		
 		// executes cmd when property changes and cmd CanExecute condition is satisfied.
-		PropertyOf(() => ValueY).IfCanExecute(ExampleCommand);
+		PropertyChangeFor(() => ValueY).IfCanExecute(ExampleCommand);
 		
 		// informs the CommandManager to requery so anthing bound to the commend reacts accordingly
 		// useful when the cmd CanExecute delegate is dependent on a property that notifies its change
 		// only works with RelayCommand, not all ICommand
-		PropertyOf(() => ExampleCanExecute).Raise(ExampleCommand);
+		PropertyChangeFor(() => ExampleCanExecute).Raise(ExampleCommand);
 	}
 
 	public ICommand ExampleCommand { get; }
