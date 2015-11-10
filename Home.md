@@ -10,7 +10,7 @@ INotify is an assembly of two main abstract base classes intended to easily impl
 * Ability to map property dependencies and collections dependencies
 * Allows for multiple levels of ViewModel inheritance
 * Control the ability to avoid circular notifications
-* Caches dependent property values to improve performance
+* Cache dependent property values to improve performance
 * Delays notifications into a batch where they notify at the same time
 
 #### Warning!
