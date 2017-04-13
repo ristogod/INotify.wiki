@@ -52,4 +52,5 @@
     * [Triggering Actions](Triggering#triggering-actions)
         * [Property Dependency Definitions](Triggering#property-dependency-definitions)
     * [Triggering Commands](Triggering#triggering-commands)
-* [INotify NuGet Package](https://www.nuget.org/packages/INotify.Wpf/)
+* [INotify.Core NuGet Package](https://www.nuget.org/packages/INotify.Core/)
+* [INotify.Core.Commands NuGet Package](https://www.nuget.org/packages/INotify.Core.Commands/)
