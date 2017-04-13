@@ -2,11 +2,11 @@
 
 ***
 
-# Welcome to the INotify wiki!
+# Welcome to the INotify.Core wiki!
 
-INotify is an assembly of two main abstract base classes intended to easily implement the INotifying interfaces most often used in Wpf. The two main classes are `Notifier` and `NotifyingCollection<T>`. This assembly has gone through 19 major revisions over the period of 5+ years before being released to the general public.
+INotify.Core is an assembly of two main abstract base classes intended to easily implement the INotifying interfaces most often used in Wpf. The two main classes are `Notifier` and `NotifyingCollection<T>`. This assembly has gone through 19 major revisions over the period of 5+ years before being released to the general public.
 
-## INotify attempts to solve
+## INotify.Core attempts to solve
 * Ability to map property dependencies and collections dependencies
 * Allows for multiple levels of ViewModel inheritance
 * Control the ability to avoid circular notifications
@@ -19,7 +19,8 @@ One thing to note when reading through this wiki is that most of my code example
 
 ## NuGet
 
-INotify can be installed as a NuGet package found [here](https://www.nuget.org/packages/INotify.Wpf/).
+INotify.Core can be installed as a NuGet package found [here](https://www.nuget.org/packages/INotify.Core/).
+INotify.Core.Commands can be installed as a NuGet package found [here](https://www.nuget.org/packages/INotify.Core.Commands/).
 
 ***
 
