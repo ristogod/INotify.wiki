@@ -20,6 +20,7 @@ One thing to note when reading through this wiki is that most of my code example
 ## NuGet
 
 INotify.Core can be installed as a NuGet package found [here](https://www.nuget.org/packages/INotify.Core/).
+
 INotify.Core.Commands can be installed as a NuGet package found [here](https://www.nuget.org/packages/INotify.Core.Commands/).
 
 ***
