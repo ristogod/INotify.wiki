@@ -11,4 +11,5 @@
 * [Inheritance](Inheritance)
 * [Triggering](Triggering)
 * [Table of Contents](Table-of-Contents)
-* [INotify NuGet Package](https://www.nuget.org/packages/INotify.Wpf/)
+* [INotify NuGet Package](https://www.nuget.org/packages/INotify.Core/)
+* [INotify.Commands NuGet Package](https://www.nuget.org/packages/INotify.Core/)
