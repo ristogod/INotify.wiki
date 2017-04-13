@@ -63,7 +63,7 @@ You could pass anonymous delegates using lambda expressions as well. That would 
 
 Often in a ViewModel you'll have commands defined. It's common to trigger commands for different behaviors based on the value of properties changing. 
 
-INotify helps by offering one concrete `ICommand` class by implementing it's own simple version of the popular 'RelayCommand' first devised by [Josh Smith](http://msdn.microsoft.com/en-us/magazine/dd419663.aspx#id0090030).
+INotify.Core.Commands helps by offering one concrete `ICommand` class by implementing it's own simple version of the popular 'RelayCommand' first devised by [Josh Smith](http://msdn.microsoft.com/en-us/magazine/dd419663.aspx#id0090030).
 
 Here are the different ways to interact with commands.
 
