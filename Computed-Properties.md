@@ -19,7 +19,7 @@ public int MyMultipliedProperty
 }
 ```
 	
-C# 6.0
+C# 6.0/7.0
 
 ```c#
 public int MyMultipliedProperty => GetValue(() => MyMultipliedProperty, 
