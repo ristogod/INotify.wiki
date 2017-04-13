@@ -15,7 +15,7 @@ INotify is an assembly of two main abstract base classes intended to easily impl
 
 #### Take Note!
 
-One thing to note when reading through this wiki is that most of my code examples make heavy use of C# 6.0 syntax, especially the use of expression bodies. I debated on displaying code using syntax that is still very new and possibly unfamiliar to many. Ultimately I chose to do so as it saves a lot of space and is far less verbose. I recommend studying up on C# 6.0 as it is not going away and you will be doing yourself a huge favor if for nothing else familiarizing yourself how to better read the syntax. Ultimately nothing being done here is incapable of being converted to pre-6.0 syntax.
+One thing to note when reading through this wiki is that most of my code examples make heavy use of C# 7.0 syntax, especially the use of expression bodies. I debated on displaying code using syntax that is still very new and possibly unfamiliar to many. Ultimately I chose to do so as it saves a lot of space and is far less verbose. I recommend studying up on C# 7.0 as it is not going away and you will be doing yourself a huge favor if for nothing else familiarizing yourself how to better read the syntax. Ultimately nothing being done here is incapable of being converted to pre-6.0/7.0 syntax.
 
 ## NuGet
 
